@@ -36,8 +36,15 @@ function extractErrorMessage(error: any, fallback: string): string {
   return fallback;
 }
 
+// TEMP: guest user so all pages are accessible without login
+const GUEST_USER: User = {
+  id: 0, email: 'guest', name: 'Guest',
+  prd_count: 0, analysis_count: 0, research_count: 0, roadmap_count: 0,
+  is_premium: false,
+};
+
 export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
+  user: GUEST_USER,
   token: typeof window !== 'undefined' ? localStorage.getItem('token') : null,
   isLoading: false,
   error: null,
@@ -79,7 +86,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   loadUser: async () => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    if (!token) { set({ user: GUEST_USER }); return; }
 
     set({ isLoading: true });
     try {

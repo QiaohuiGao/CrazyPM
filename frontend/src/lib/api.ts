@@ -129,4 +129,91 @@ export const roadmapAPI = {
   },
 };
 
+// Projects API
+export const projectsAPI = {
+  create: async (data: { name: string; idea: string; description?: string }) => {
+    const r = await api.post('/api/projects/', data);
+    return r.data;
+  },
+  list: async () => {
+    const r = await api.get('/api/projects/');
+    return r.data;
+  },
+  get: async (id: number) => {
+    const r = await api.get(`/api/projects/${id}`);
+    return r.data;
+  },
+  generateStep: async (projectId: number, stepType: string) => {
+    const r = await api.post(`/api/projects/${projectId}/steps/${stepType}/generate`);
+    return r.data;
+  },
+  updateStep: async (projectId: number, stepType: string, userContent: string) => {
+    const r = await api.put(`/api/projects/${projectId}/steps/${stepType}`, { user_content: userContent });
+    return r.data;
+  },
+  delete: async (id: number) => {
+    await api.delete(`/api/projects/${id}`);
+  },
+};
+
+// Feature Prioritizer API
+export const prioritizerAPI = {
+  generate: async (data: { product_name: string; features: string; context?: string; goals?: string }) => {
+    const response = await api.post('/api/prioritizer/generate', data);
+    return response.data;
+  },
+  list: async () => { const r = await api.get('/api/prioritizer/'); return r.data; },
+  get: async (id: number) => { const r = await api.get(`/api/prioritizer/${id}`); return r.data; },
+};
+
+// Sprint Planner API
+export const sprintAPI = {
+  generate: async (data: { product_name: string; features_to_build: string; team_size?: number; sprint_duration?: string; context?: string }) => {
+    const response = await api.post('/api/sprint/generate', data);
+    return response.data;
+  },
+  list: async () => { const r = await api.get('/api/sprint/'); return r.data; },
+  get: async (id: number) => { const r = await api.get(`/api/sprint/${id}`); return r.data; },
+};
+
+// A/B Test API
+export const abtestAPI = {
+  generate: async (data: { product_name: string; hypothesis: string; metric_to_move: string; context?: string }) => {
+    const response = await api.post('/api/abtest/generate', data);
+    return response.data;
+  },
+  list: async () => { const r = await api.get('/api/abtest/'); return r.data; },
+  get: async (id: number) => { const r = await api.get(`/api/abtest/${id}`); return r.data; },
+};
+
+// GTM Planner API
+export const gtmAPI = {
+  generate: async (data: { product_name: string; product_description: string; target_audience: string; launch_phase?: string; constraints?: string }) => {
+    const response = await api.post('/api/gtm/generate', data);
+    return response.data;
+  },
+  list: async () => { const r = await api.get('/api/gtm/'); return r.data; },
+  get: async (id: number) => { const r = await api.get(`/api/gtm/${id}`); return r.data; },
+};
+
+// Market Sizing API
+export const marketAPI = {
+  generate: async (data: { product_name: string; product_idea: string; target_market: string; geography?: string }) => {
+    const response = await api.post('/api/market/generate', data);
+    return response.data;
+  },
+  list: async () => { const r = await api.get('/api/market/'); return r.data; },
+  get: async (id: number) => { const r = await api.get(`/api/market/${id}`); return r.data; },
+};
+
+// Deep Analysis API
+export const analysisAPI = {
+  generate: async (data: { product_name: string; product_idea: string; target_audience?: string; problem?: string }) => {
+    const response = await api.post('/api/analysis/generate', data);
+    return response.data;
+  },
+  list: async () => { const r = await api.get('/api/analysis/'); return r.data; },
+  get: async (id: number) => { const r = await api.get(`/api/analysis/${id}`); return r.data; },
+};
+
 export default api;

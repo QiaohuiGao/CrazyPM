@@ -22,5 +22,6 @@ async def get_db():
 async def init_db():
     # Import all models to register them with SQLAlchemy
     from app.models import User, PRD, FeedbackAnalysis, UserResearch, Roadmap  # noqa
+    from app.models.project import Project, ProjectStep  # noqa
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
